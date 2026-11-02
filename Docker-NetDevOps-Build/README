@@ -1,0 +1,11 @@
+NetBox Web / API	http://localhost:8000	
+User: admin / Pass: admin
+
+
+Token: 0123456789abcdef0123456789abcdef01234567
+
+Takes ~60–90 seconds on first boot to run database migrations.
+Grafana	http://localhost:3000	User: admin / Pass: admin	Add Prometheus data source using URL http://prometheus:9090.
+Prometheus	http://localhost:9090	None	Directly reachable by Grafana over the clab network.
+Batfish (Pybatfish)	localhost:9997 (9996)	None	Point bf.session.host = "localhost" in your Python scripts.
+Batfish Notebooks	http://localhost:8888	Run docker logs batfish to grab the Jupyter token.	Pre-loaded with interactive Pybatfish examples

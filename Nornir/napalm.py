@@ -19,4 +19,3 @@ for interface, neighbors in device.get_lldp_neighbors().items(): #Print lldp nei
     print("NEIGHBORS: ")
     for neighbor in neighbors:
         print(f" - {neighbor["hostname"]}")
-

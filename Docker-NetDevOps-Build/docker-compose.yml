@@ -1,0 +1,189 @@
+x-netbox-env: &netbox-env
+  CORS_ORIGIN_ALLOW_ALL: "True"
+  DB_HOST: postgres
+  DB_NAME: netbox
+  DB_USER: netbox
+  DB_PASSWORD: netbox_db_password
+  REDIS_HOST: redis
+  REDIS_PASSWORD: netbox_redis_password
+  REDIS_CACHE_HOST: redis-cache
+  REDIS_CACHE_PASSWORD: netbox_cache_password
+  SECRET_KEY: "d8f9a0b1c2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5"
+  API_TOKEN_PEPPER_1: "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8"
+  SKIP_SUPERUSER: "false"
+  SUPERUSER_NAME: "admin"
+  SUPERUSER_EMAIL: "admin@example.com"
+  SUPERUSER_PASSWORD: "admin"
+  SUPERUSER_API_TOKEN: "0123456789abcdef0123456789abcdef01234567"
+  WEBHOOKS_ENABLED: "true"
+  GRAPHQL_ENABLED: "true"
+
+services:
+  # ==========================================
+  # NETBOX STACK (Source of Truth)
+  # ==========================================
+  netbox:
+    image: netboxcommunity/netbox:latest
+    container_name: netbox
+    restart: unless-stopped
+    user: "netbox:root"
+    ports:
+      - "8000:8080"
+    environment:
+      <<: *netbox-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      redis-cache:
+        condition: service_healthy
+    volumes:
+      - netbox-media-files:/opt/netbox/netbox/media:rw
+      - netbox-reports-files:/opt/netbox/netbox/reports:rw
+      - netbox-scripts-files:/opt/netbox/netbox/scripts:rw
+    healthcheck:
+      test: ["CMD", "/opt/netbox/health.sh"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+    networks:
+      - clab
+
+  netbox-worker:
+    image: netboxcommunity/netbox:latest
+    container_name: netbox-worker
+    restart: unless-stopped
+    user: "netbox:root"
+    command:
+      - /opt/netbox/venv/bin/python
+      - /opt/netbox/netbox/manage.py
+      - rqworker
+    environment:
+      <<: *netbox-env
+    depends_on:
+      netbox:
+        condition: service_healthy
+    volumes:
+      - netbox-media-files:/opt/netbox/netbox/media:rw
+      - netbox-reports-files:/opt/netbox/netbox/reports:rw
+      - netbox-scripts-files:/opt/netbox/netbox/scripts:rw
+    networks:
+      - clab
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: netbox-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: netbox
+      POSTGRES_USER: netbox
+      POSTGRES_PASSWORD: netbox_db_password
+    volumes:
+      - netbox-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netbox -d netbox"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - clab
+
+  redis:
+    image: redis:7-alpine
+    container_name: netbox-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass netbox_redis_password
+    volumes:
+      - netbox-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "netbox_redis_password", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - clab
+
+  redis-cache:
+    image: redis:7-alpine
+    container_name: netbox-redis-cache
+    restart: unless-stopped
+    command: redis-server --requirepass netbox_cache_password
+    volumes:
+      - netbox-redis-cache-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "netbox_cache_password", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - clab
+
+  # ==========================================
+  # PROMETHEUS & GRAFANA (Observability)
+  # ==========================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=15d"
+      - "--web.enable-lifecycle"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - clab
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    depends_on:
+      - prometheus
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - clab
+
+  # ==========================================
+  # BATFISH (Network Validation & Analysis)
+  # ==========================================
+  batfish:
+    image: batfish/allinone:latest
+    container_name: batfish
+    restart: unless-stopped
+    ports:
+      - "8888:8888" # Bundled Jupyter notebooks
+      - "9997:9997" # Batfish service port (used by pybatfish)
+      - "9996:9996" # Batfish coordinator API port
+    volumes:
+      - batfish-data:/data
+    networks:
+      - clab
+
+volumes:
+  netbox-media-files:
+  netbox-reports-files:
+  netbox-scripts-files:
+  netbox-postgres-data:
+  netbox-redis-data:
+  netbox-redis-cache-data:
+  prometheus-data:
+  grafana-data:
+  batfish-data:
+
+networks:
+  clab:
+    external: true

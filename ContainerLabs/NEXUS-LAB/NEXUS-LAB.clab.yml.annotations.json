@@ -1,0 +1,70 @@
+{
+  "freeTextAnnotations": [],
+  "freeShapeAnnotations": [],
+  "trafficRateAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "switch1",
+      "interfacePattern": "e0/{n}",
+      "position": {
+        "x": 340,
+        "y": 200
+      }
+    },
+    {
+      "id": "switch2",
+      "interfacePattern": "e0/{n}",
+      "position": {
+        "x": 360,
+        "y": 800
+      }
+    },
+    {
+      "id": "r1",
+      "position": {
+        "x": 240,
+        "y": 360
+      }
+    },
+    {
+      "id": "r2",
+      "position": {
+        "x": 460,
+        "y": 360
+      }
+    },
+    {
+      "id": "r3",
+      "position": {
+        "x": 240,
+        "y": 600
+      }
+    },
+    {
+      "id": "r4",
+      "position": {
+        "x": 460,
+        "y": 600
+      }
+    },
+    {
+      "id": "host1",
+      "position": {
+        "x": 540,
+        "y": 200
+      }
+    },
+    {
+      "id": "host2",
+      "position": {
+        "x": 580,
+        "y": 800
+      }
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {}
+}
