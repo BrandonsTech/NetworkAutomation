@@ -1,4 +1,5 @@
 import re
+
 INT_MAPPING = {
     "Gi": "GigabitEthernet",
     "Te": "TenGigabitEthernet",

@@ -1,0 +1,56 @@
+---
+testbed:
+    name: NEXUS-testbed
+devices:
+    r1:
+        type: router
+        os: nxos
+        platform: nexus
+        connections:
+            cli:
+                protocol: ssh
+                ip: clab-NEXUS-LAB-r1
+                port: 22
+                arguments:
+                    connection_timeout: 30
+        credentials:
+            default: {username: admin, password: admin}
+    r2:
+        type: router
+        os: nxos
+        platform: nexus
+        connections:
+            cli:
+                protocol: ssh
+                ip: clab-NEXUS-LAB-r2
+                port: 22
+                arguments:
+                    connection_timeout: 30
+        credentials:
+            default: {username: admin, password: admin}
+    r3:
+        type: router
+        os: nxos
+        platform: nexus
+        connections:
+            cli:
+                protocol: ssh
+                ip: clab-NEXUS-LAB-r3
+                port: 22
+                arguments:
+                    connection_timeout: 30
+        credentials:
+            default: {username: admin, password: admin}
+    r4:
+        type: router
+        os: nxos
+        platform: nexus
+        connections:
+            cli:
+                protocol: ssh
+                ip: clab-NEXUS-LAB-r4
+                port: 22
+                arguments:
+                    connection_timeout: 30
+        credentials:
+            default: {username: admin, password: admin}
