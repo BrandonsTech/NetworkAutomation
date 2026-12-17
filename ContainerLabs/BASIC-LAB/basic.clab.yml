@@ -1,0 +1,15 @@
+name: basic
+topology:
+  nodes:
+    r1:
+      kind: cisco_vios
+      image: vrnetlab/cisco_vios:15.9.3M6
+    r2:
+      kind: cisco_vios
+      image: vrnetlab/cisco_vios:15.9.3M6
+    r3:
+      kind: cisco_vios
+      image: vrnetlab/cisco_vios:15.9.3M6
+  links:
+    - endpoints: ["r1:Gi2", "r2:Gi2"]
+    - endpoints: ["r2:Gi3", "r3:Gi2"]
