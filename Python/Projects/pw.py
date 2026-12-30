@@ -1,6 +1,8 @@
 
 
-PASSWORDS = {'admin': 'AUCNASDCUBEUADHASD', 'superuser': 'CEAYUBCEVBKDVYKZV', 'root': 'VYRBVJDCHUDCBZKECBEYVV'}
+PASSWORDS = {'admin': 'AUCNASDCUBEUADHASD', 
+             'superuser': 'CEAYUBCEVBKDVYKZV', 
+             'root': 'VYRBVJDCHUDCBZKECBEYVV'}
 
 import sys,pyperclip
 

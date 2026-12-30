@@ -2,6 +2,7 @@
   "freeTextAnnotations": [],
   "freeShapeAnnotations": [],
   "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
   "groupStyleAnnotations": [],
   "networkNodeAnnotations": [],
   "nodeAnnotations": [
@@ -26,28 +27,32 @@
       "position": {
         "x": 240,
         "y": 360
-      }
+      },
+      "interfacePattern": "Ethernet1/{n}"
     },
     {
       "id": "r2",
       "position": {
         "x": 460,
         "y": 360
-      }
+      },
+      "interfacePattern": "Ethernet1/{n}"
     },
     {
       "id": "r3",
       "position": {
         "x": 240,
         "y": 600
-      }
+      },
+      "interfacePattern": "Ethernet1/{n}"
     },
     {
       "id": "r4",
       "position": {
         "x": 460,
         "y": 600
-      }
+      },
+      "interfacePattern": "Ethernet1/{n}"
     },
     {
       "id": "host1",

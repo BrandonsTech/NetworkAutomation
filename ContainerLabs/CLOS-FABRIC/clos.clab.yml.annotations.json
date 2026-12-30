@@ -1,0 +1,87 @@
+{
+  "freeTextAnnotations": [],
+  "freeShapeAnnotations": [],
+  "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "spine1",
+      "interfacePattern": "e1-{n}",
+      "position": {
+        "x": 260,
+        "y": 480
+      }
+    },
+    {
+      "id": "spine2",
+      "interfacePattern": "e1-{n}",
+      "position": {
+        "x": 400,
+        "y": 480
+      }
+    },
+    {
+      "id": "leaf1",
+      "position": {
+        "x": 120,
+        "y": 700
+      }
+    },
+    {
+      "id": "leaf2",
+      "position": {
+        "x": 260,
+        "y": 700
+      }
+    },
+    {
+      "id": "leaf3",
+      "position": {
+        "x": 400,
+        "y": 700
+      }
+    },
+    {
+      "id": "leaf4",
+      "position": {
+        "x": 540,
+        "y": 700
+      }
+    },
+    {
+      "id": "edge1",
+      "position": {
+        "x": -100,
+        "y": 380
+      }
+    },
+    {
+      "id": "edge2",
+      "position": {
+        "x": 60,
+        "y": 380
+      }
+    },
+    {
+      "id": "host1",
+      "position": {
+        "x": 400,
+        "y": 880
+      }
+    },
+    {
+      "id": "host2",
+      "position": {
+        "x": 560,
+        "y": 880
+      }
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {
+    "nodeStyle": "boxed"
+  }
+}

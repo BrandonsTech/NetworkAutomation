@@ -1,0 +1,57 @@
+{
+  "freeTextAnnotations": [],
+  "freeShapeAnnotations": [],
+  "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "spine1",
+      "position": {
+        "x": 140,
+        "y": 260
+      }
+    },
+    {
+      "id": "spine2",
+      "position": {
+        "x": 320,
+        "y": 260
+      }
+    },
+    {
+      "id": "leaf1",
+      "position": {
+        "x": 40,
+        "y": 460
+      }
+    },
+    {
+      "id": "leaf2",
+      "position": {
+        "x": 180,
+        "y": 460
+      }
+    },
+    {
+      "id": "leaf3",
+      "position": {
+        "x": 320,
+        "y": 460
+      }
+    },
+    {
+      "id": "leaf4",
+      "position": {
+        "x": 460,
+        "y": 460
+      }
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {
+    "nodeStyle": "boxed"
+  }
+}

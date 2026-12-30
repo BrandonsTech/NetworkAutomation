@@ -1,0 +1,53 @@
+{
+  "freeTextAnnotations": [],
+  "freeShapeAnnotations": [],
+  "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "r1",
+      "interfacePattern": "Gi{n:2}",
+      "position": {
+        "x": 260,
+        "y": 340
+      }
+    },
+    {
+      "id": "r2",
+      "interfacePattern": "Gi{n:2}",
+      "position": {
+        "x": 140,
+        "y": 500
+      }
+    },
+    {
+      "id": "r3",
+      "interfacePattern": "Gi{n:2}",
+      "position": {
+        "x": 380,
+        "y": 500
+      }
+    },
+    {
+      "id": "telemetry",
+      "position": {
+        "x": 640,
+        "y": 340
+      }
+    },
+    {
+      "id": "ztp",
+      "position": {
+        "x": 640,
+        "y": 440
+      }
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {
+    "nodeStyle": "boxed"
+  }
+}

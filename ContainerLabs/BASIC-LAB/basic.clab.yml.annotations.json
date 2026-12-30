@@ -1,0 +1,68 @@
+{
+  "freeTextAnnotations": [],
+  "freeShapeAnnotations": [],
+  "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "r1",
+      "interfacePattern": "Gi{n:0}",
+      "position": {
+        "x": 1400,
+        "y": 600
+      },
+      "geoCoordinates": {
+        "lat": 48.775846,
+        "lng": 9.182932
+      }
+    },
+    {
+      "id": "r2",
+      "interfacePattern": "Gi{n:0}",
+      "position": {
+        "x": 1240,
+        "y": 420
+      },
+      "geoCoordinates": {
+        "lat": 50.110924,
+        "lng": 8.682127
+      }
+    },
+    {
+      "id": "r3",
+      "interfacePattern": "Gi{n:0}",
+      "position": {
+        "x": 1080,
+        "y": 600
+      },
+      "geoCoordinates": {
+        "lat": 48.856613,
+        "lng": 2.352222
+      }
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {
+    "nodeStyle": "boxed",
+    "style": "default",
+    "linkLabelMode": "show-all",
+    "lastNonTelemetryLinkLabelMode": "show-all",
+    "nodeBoxSpacing": "default",
+    "linkStyle": "straight",
+    "linkCurvature": 0.5,
+    "mgmtNetworkBadge": "hover",
+    "showNodeCpu": true,
+    "telemetryNodeSizePx": 40,
+    "telemetryInterfaceSizePercent": 100,
+    "showRateLabels": false,
+    "autoCreateTrafficRateAnnotations": false,
+    "animateTraffic": false,
+    "gridLineWidth": 0.5,
+    "gridStyle": "dotted",
+    "gridColor": "#000000",
+    "gridBgColor": "#000000"
+  }
+}
