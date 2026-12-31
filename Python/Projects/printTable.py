@@ -10,9 +10,7 @@ def printTable(something):
         for item in items:
             another_list.append((len(item)))
         another_list.sort(reverse=True)
-        colWidths.insert(0, another_list[0])
-    colWidths.reverse()
-    print(colWidths)
+        colWidths.append(another_list[0])
     final_list = []
     for item in range(len(something[0])):
         new_list = []
